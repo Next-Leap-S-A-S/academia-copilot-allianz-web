@@ -18,7 +18,9 @@
   ];
   const ICONOS = {
     enlace: '<path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07L13 19.07"/>',
-    play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>'
+    play: '<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    flecha: '<path d="M9 6l6 6-6 6"/>'
   };
 
   const $ = (s, r) => (r || document).querySelector(s);
@@ -384,12 +386,25 @@
         h('div', { class: 'arriba' }, h('span', { class: 'num' }, String(v.n).padStart(2, '0')), h('span', { class: 'etiqueta espera' }, 'En preparación')),
         h('h3', {}, 'Video ' + v.n), h('p', {}, 'Aparece aquí cuando termine la edición.')));
     }
-    const a = avanceDe(v), c = cubierto(v);
-    return h('li', {}, h('a', { class: 'tarjeta', href: '#video=' + v.n },
-      h('div', { class: 'arriba' }, h('span', { class: 'num' }, String(v.n).padStart(2, '0')), h('span', { class: 'etiqueta' + (a.visto ? ' ok' : '') }, a.visto ? 'Visto' : (c > 0.02 ? 'En curso' : v.grupo))),
-      h('h3', {}, v.titulo), h('p', {}, v.resumen),
-      h('div', { class: 'datos' }, h('span', { class: 'play' }, icono('play', 12)), minuto(v.duracion) + ' · ' + v.capitulos.length + ' capítulos'),
-      h('div', { class: 'barra', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.round((a.visto ? 1 : c) * 100) + '%' }))));
+    const a = avanceDe(v), c = cubierto(v), num = String(v.n).padStart(2, '0');
+    const estado = a.visto ? 'Visto' : (c > 0.02 ? 'En curso' : '');
+    return h('li', {}, h('a', { class: 'tarjeta' + (a.visto ? ' vista' : ''), href: '#video=' + v.n },
+      portada(v, num, a.visto, Math.round((a.visto ? 1 : c) * 100)),
+      h('span', { class: 'info' },
+        h('span', { class: 'etiqueta' + (a.visto ? ' ok' : c > 0.02 ? ' curso' : '') }, 'Video ' + num + ' · ' + (estado || v.grupo)),
+        h('h3', {}, v.titulo), h('p', {}, v.resumen),
+        h('span', { class: 'datos' }, v.capitulos.length + ' capítulos', h('span', { class: 'ver' }, a.visto ? 'Repasar' : c > 0.02 ? 'Seguir' : 'Ver', icono('flecha', 14))))));
+  }
+  /* Miniatura del video. Sin YouTube, una portada con el número. */
+  function portada(v, num, visto, pct) {
+    const yt = ytDe(v.n);
+    const img = yt ? h('img', { src: 'https://i.ytimg.com/vi/' + yt + '/maxresdefault.jpg', alt: '', loading: 'lazy', decoding: 'async',
+      onerror: e => { const i = e.currentTarget; if (!/hqdefault/.test(i.src)) i.src = 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg'; } }) : h('span', { class: 'portada-num' }, num);
+    return h('span', { class: 'portada' + (yt ? '' : ' sin-imagen'), 'aria-hidden': 'true' }, img,
+      h('span', { class: 'dur' }, minuto(v.duracion)),
+      visto && h('span', { class: 'hecho' }, icono('check', 14)),
+      h('span', { class: 'jugar' }, icono('play', 18)),
+      pct > 0 && h('span', { class: 'prog' }, h('i', { style: 'width:' + pct + '%' })));
   }
 
   let filtroGrupo = '';
@@ -404,8 +419,9 @@
     LISTOS.forEach(v => { const a = avanceDe(v); if (!a.visto && a.pos > 5 && a.pos < v.duracion - 10 && a.ult && (!mejor || a.ult > mejor.a.ult)) mejor = { v: v, a: a }; });
     if (!mejor) return null;
     const c = capituloEn(mejor.v, mejor.a.pos);
+    const yt = ytDe(mejor.v.n);
     return h('a', { class: 'continuar', href: '#video=' + mejor.v.n },
-      h('span', { class: 'play' }, icono('play', 16)),
+      yt ? h('span', { class: 'continuar-img', 'aria-hidden': 'true' }, h('img', { src: 'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg', alt: '' }), h('span', { class: 'prog' }, h('i', { style: 'width:' + Math.round(mejor.a.pos / mejor.v.duracion * 100) + '%' }))) : h('span', { class: 'play' }, icono('play', 16)),
       h('span', { class: 'texto' }, h('small', {}, 'Continúa donde ibas'), h('b', {}, 'Video ' + mejor.v.n + ' · ' + mejor.v.titulo), h('span', {}, 'Minuto ' + minuto(mejor.a.pos) + ' · ' + c.titulo)),
       h('span', { class: 'boton claro chico' }, 'Seguir viendo'));
   }
