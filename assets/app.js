@@ -317,17 +317,49 @@
   }
   function pintarConversacion() { pintarPortada(); pintarCharla(); }
 
+  /* Con una respuesta directa, el asistente contesta con lo que dice el capítulo y después muestra dónde verlo. */
+  function respuestaCorta(r) {
+    if (!r || r.nivel !== 'directo' || !r.resultados.length || /^Son dos temas/.test(r.texto)) return '';
+    const d = CAPITULOS.get(r.resultados[0].cap);
+    return (d && d.c.respuesta) || '';
+  }
+  const ytDe = n => idYouTube(String((CONFIG.videos || {})[n] || ''));
+  function clip(x, i, principal) {
+    const d = CAPITULOS.get(x.cap), fin = d && d.c.fin, yt = ytDe(x.n);
+    const marco = h('div', { class: 'clip-marco' });
+    const mirar = yt && principal && h('button', { class: 'boton claro chico', type: 'button', 'data-foco': i + ':aqui', 'aria-expanded': 'false', onclick: e => {
+      const b = e.currentTarget, abierto = b.getAttribute('aria-expanded') === 'true';
+      b.setAttribute('aria-expanded', String(!abierto)); b.textContent = abierto ? 'Ver aquí' : 'Cerrar';
+      marco.replaceChildren(); marco.hidden = abierto;
+      if (!abierto) marco.append(h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + yt + '?start=' + Math.floor(x.t) + (fin ? '&end=' + Math.ceil(fin) : '') + '&autoplay=1&rel=0&playsinline=1&modestbranding=1&hl=es',
+        title: x.titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy' }));
+    } }, 'Ver aquí');
+    marco.hidden = true;
+    const miniatura = yt ? h('img', { class: 'clip-img', src: 'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg', alt: '', loading: 'lazy' }) : h('span', { class: 'clip-img vacio' }, icono('play', 18));
+    return h('li', { class: 'recomendado' + (principal ? ' principal' : '') },
+      h('div', { class: 'clip-fila' },
+        principal ? h('span', { class: 'clip-mini', 'aria-hidden': 'true' }, miniatura, h('span', { class: 'clip-min' }, minuto(x.t))) : h('span', { class: 'orden', 'aria-hidden': 'true' }, minuto(x.t)),
+        h('span', { class: 'cuerpo' }, h('b', {}, x.titulo), h('span', {}, 'Video ' + x.n + ' · ' + x.video + ' · minuto ' + minuto(x.t) + (fin && principal ? ' a ' + minuto(fin) : ''))),
+        h('span', { class: 'acciones' },
+          h('button', { class: 'boton chico', type: 'button', 'data-cap': x.cap, 'data-foco': i + ':' + x.cap, 'aria-label': 'Ver en ' + minuto(x.t) + ', ' + x.titulo, onclick: () => irAMinuto(x.n, x.cap) }, 'Ver en ' + minuto(x.t)),
+          mirar)),
+      marco);
+  }
+
   /* Portada */
   function turnoPortada(turno, i) {
     const r = turno.respuesta;
     const li = h('li', { class: 'turno', 'data-turno': i, tabindex: '-1', 'data-nivel': r && r.nivel },
       h('p', { class: 'tuya' }, h('span', { class: 'oculto' }, 'Preguntaste: '), turno.pregunta));
     if (!r) { li.append(h('p', { class: 'dice pensando' }, 'Buscando en los videos…')); return li; }
-    li.append(h('p', { class: 'dice' }, r.texto));
-    if (r.resultados.length) li.append(h('ol', { class: 'recomendados' }, r.resultados.map((x, j) => h('li', { class: 'recomendado' },
-      h('span', { class: 'orden', 'aria-hidden': 'true' }, j + 1),
-      h('span', { class: 'cuerpo' }, h('b', {}, x.titulo), h('span', {}, 'Video ' + x.n + ' · ' + x.video + ' · minuto ' + minuto(x.t)), h('span', {}, x.porque)),
-      h('button', { class: 'boton chico', type: 'button', 'data-cap': x.cap, 'data-foco': i + ':' + x.cap, 'aria-label': 'Ver en ' + minuto(x.t) + ', ' + x.titulo, onclick: () => irAMinuto(x.n, x.cap) }, 'Ver en ' + minuto(x.t))))));
+    const corta = respuestaCorta(r);
+    li.append(h('div', { class: 'quien', 'aria-hidden': 'true' }, h('span', { class: 'punto' }), 'Asistente'));
+    li.append(h('p', { class: 'dice' + (corta ? ' directa' : '') }, corta || r.texto));
+    if (r.resultados.length) {
+      const [primero, ...otros] = r.resultados;
+      li.append(h('ol', { class: 'recomendados' }, clip(primero, i, true)));
+      if (otros.length) li.append(h('p', { class: 'tambien' }, 'También te puede servir'), h('ol', { class: 'recomendados otros' }, otros.map(x => clip(x, i, false))));
+    }
     cierreDe(turno, i).forEach(e => li.append(e));
     return li;
   }
@@ -403,11 +435,10 @@
           h('div', { id: 'seguimiento', class: 'sugerencias', role: 'group', 'aria-label': 'Preguntas para seguir' }),
           formulario('qs', 'Sigue preguntando'))),
       h('section', { id: 'videos', class: 'ancho bloque' },
-        h('div', { class: 'sobre' }, 'Biblioteca de consulta'),
-        h('h2', {}, LISTOS.length + ' videos listos para consultar'),
-        h('p', { class: 'entrada' }, 'Cada video está dividido en capítulos con las preguntas que responde. Si no sabes por dónde empezar, pregúntale al asistente.'),
-        h('div', { class: 'avance' }, h('div', { class: 'barra', role: 'progressbar', 'aria-label': 'Videos vistos', 'aria-valuemin': '0', 'aria-valuemax': LISTOS.length, 'aria-valuenow': n }, h('i', { style: 'width:' + (n / LISTOS.length * 100) + '%' })),
-          h('p', {}, n + ' de ' + LISTOS.length + ' videos vistos. El avance se guarda solo en este navegador.')),
+        h('div', { class: 'bib-cabeza' },
+          h('div', {}, h('h2', {}, 'Biblioteca'), h('p', {}, 'Videos cortos por tema. Cada uno abre en el minuto que necesitas.')),
+          h('div', { class: 'avance' }, h('div', { class: 'barra', role: 'progressbar', 'aria-label': 'Videos vistos', 'aria-valuemin': '0', 'aria-valuemax': LISTOS.length, 'aria-valuenow': n }, h('i', { style: 'width:' + (n / LISTOS.length * 100) + '%' })),
+            h('p', {}, n + ' de ' + LISTOS.length + ' videos vistos'))),
         continuar(),
         h('div', { id: 'filtros', class: 'filtros', role: 'group', 'aria-label': 'Filtrar por tema' },
           [{ nombre: 'Todos', g: '' }].concat(grupos.map(g => ({ nombre: g.nombre, g: g.nombre }))).map(f => h('button', { type: 'button', class: 'chip', 'data-g': f.g, 'aria-pressed': 'false', onclick: () => { filtroGrupo = f.g; pintarRejilla(grupos); } }, f.nombre))),
@@ -617,7 +648,7 @@
           h('div', { class: 'burbuja yo' }, h('span', { class: 'oculto' }, 'Preguntaste: '), t.pregunta));
         caja.append(turno);
         if (!r) { turno.append(h('div', { class: 'burbuja pensando' }, 'Buscando en los videos…')); return; }
-        turno.append(h('div', { class: 'burbuja dice' }, r.texto));
+        turno.append(h('div', { class: 'burbuja dice' }, respuestaCorta(r) || r.texto));
         r.resultados.forEach(x => turno.append(h('button', { type: 'button', class: 'salto', 'data-cap': x.cap, 'data-foco': i + ':' + x.cap, onclick: () => irAMinuto(x.n, x.cap) },
           h('span', { class: 'min' }, minuto(x.t)), h('span', {}, h('b', {}, x.titulo), h('small', {}, 'Video ' + x.n + ' · ' + x.video)))));
         cierreDe(t, i).forEach(e => turno.append(e));

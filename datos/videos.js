@@ -34,7 +34,8 @@ window.ACADEMIA_DATOS = {
       "serie",
       "usar",
       "varias"
-     ]
+     ],
+     "respuesta": "Vas a aprender dónde está Copilot, cómo saber qué licencia tienes y cuál puerta usar para cada cosa."
     },
     {
      "id": "v1-c2",
@@ -73,7 +74,8 @@ window.ACADEMIA_DATOS = {
       "nombre",
       "pantalla",
       "puerta"
-     ]
+     ],
+     "respuesta": "Entra a la aplicación Microsoft Copilot con tu cuenta de Allianz, en el navegador o instalada. A un lado están el inicio, la búsqueda, la biblioteca y los complementos. Si algo cambió, busca por el nombre."
     },
     {
      "id": "v1-c3",
@@ -96,7 +98,8 @@ window.ACADEMIA_DATOS = {
       "mañana",
       "nombre",
       "reuniones"
-     ]
+     ],
+     "respuesta": "Debajo de tu nombre aparece la licencia y debe decir M365 Copilot Premium. Para que vea tus reuniones, pregúntale por ejemplo qué reuniones tienes mañana."
     },
     {
      "id": "v1-c4",
@@ -128,7 +131,8 @@ window.ACADEMIA_DATOS = {
       "respuesta",
       "reuniones",
       "trabajo"
-     ]
+     ],
+     "respuesta": "Arriba del chat está el interruptor Work IQ. Encendido, Copilot consulta tu correo, reuniones y archivos según tus permisos. Si no encuentra nada, revisa primero ese interruptor."
     },
     {
      "id": "v1-c5",
@@ -155,7 +159,8 @@ window.ACADEMIA_DATOS = {
       "puerta",
       "segunda",
       "superior"
-     ]
+     ],
+     "respuesta": "Dentro de Word, Excel y PowerPoint hay un botón de Copilot en la parte superior derecha. Ahí trabajas con el archivo que tienes abierto."
     },
     {
      "id": "v1-c6",
@@ -181,7 +186,8 @@ window.ACADEMIA_DATOS = {
       "inicio",
       "lista",
       "trabaja"
-     ]
+     ],
+     "respuesta": "En Outlook trabaja con tu correo. En Teams está arriba de la lista de chats. En OneNote está en la cinta del inicio."
     },
     {
      "id": "v1-c7",
@@ -219,7 +225,8 @@ window.ACADEMIA_DATOS = {
       "rápida",
       "siguiente",
       "tercera"
-     ]
+     ],
+     "respuesta": "Sí. Descarga la aplicación Microsoft Copilot en el celular. Sirve para una consulta rápida o para dictar mientras caminas a la siguiente reunión. Revisa con calma lo que importe."
     },
     {
      "id": "v1-c8",
@@ -246,7 +253,8 @@ window.ACADEMIA_DATOS = {
       "usen",
       "veremos",
       "ábranlo"
-     ]
+     ],
+     "respuesta": "Si la pregunta es sobre un archivo, ábrelo y pregunta ahí. Si es sobre tu trabajo en general, usa el chat."
     }
    ]
   },
@@ -292,7 +300,8 @@ window.ACADEMIA_DATOS = {
       "trabajar",
       "vale",
       "veremos"
-     ]
+     ],
+     "respuesta": "Vas a aprender a darle archivos y fotos a Copilot, señalar una fuente concreta y conservar solo la información que vale la pena."
     },
     {
      "id": "v2-c2",
@@ -334,7 +343,8 @@ window.ACADEMIA_DATOS = {
       "sitios",
       "símbolo",
       "tecla"
-     ]
+     ],
+     "respuesta": "Con el símbolo más agregas contenido de OneDrive, SharePoint, correos, reuniones, chats y canales de Teams. Con la barra inclinada escribes el nombre del documento y lo invocas."
     },
     {
      "id": "v2-c3",
@@ -367,7 +377,8 @@ window.ACADEMIA_DATOS = {
       "seguridad",
       "subimos",
       "subir"
-     ]
+     ],
+     "respuesta": "Elige cargar una imagen o archivo desde tu computador. Todo lo que subes queda almacenado en tu propio OneDrive, y por eso Copilot ofrece seguridad."
     },
     {
      "id": "v2-c4",
@@ -400,7 +411,8 @@ window.ACADEMIA_DATOS = {
       "sugerencia",
       "superior",
       "trabajar"
-     ]
+     ],
+     "respuesta": "En la parte superior, donde dice Automático, eliges un modelo de Claude, como Sonnet u Opus, o uno de GPT. La lista se va actualizando a medida que avanzan los modelos."
     },
     {
      "id": "v2-c5",
@@ -434,7 +446,8 @@ window.ACADEMIA_DATOS = {
       "tampoco",
       "visible",
       "visibles"
-     ]
+     ],
+     "respuesta": "Sí. Carga la foto y pide: describe los daños visibles y separa lo que ves de lo que supones. Una foto no prueba la causa de un incendio y Copilot tampoco debe darla por hecha."
     },
     {
      "id": "v2-c6",
@@ -474,7 +487,8 @@ window.ACADEMIA_DATOS = {
       "señalo",
       "siniestro",
       "todavía"
-     ]
+     ],
+     "respuesta": "Escribe la barra inclinada y elige el archivo, o una persona. Luego pregunta y abre la cita. Si no llegas al párrafo de donde salió, todavía no tienes una respuesta."
     },
     {
      "id": "v2-c7",
@@ -504,7 +518,8 @@ window.ACADEMIA_DATOS = {
       "quedan",
       "respuesta",
       "sirve"
-     ]
+     ],
+     "respuesta": "Pasa la respuesta a Páginas. Se abre al lado del chat y la puedes editar. Después la encuentras en la biblioteca, donde quedan las páginas e imágenes creadas."
     },
     {
      "id": "v2-c8",
@@ -542,7 +557,8 @@ window.ACADEMIA_DATOS = {
       "quiera",
       "sección",
       "sirvió"
-     ]
+     ],
+     "respuesta": "Guarda el mensaje y queda en tu galería, en tus mensajes, de forma privada. También puedes copiar el enlace para compartirlo con tu equipo. Lo exportas y lo consultas en la sección Biblioteca."
     },
     {
      "id": "v2-c9",
@@ -567,7 +583,8 @@ window.ACADEMIA_DATOS = {
       "señalen",
       "siguen",
       "siguiente"
-     ]
+     ],
+     "respuesta": "Adjunta, señala la fuente y guarda lo que repites. Tus chats anteriores siguen en la lista de la izquierda. Lo siguiente es Teams."
     }
    ]
   },
@@ -610,7 +627,8 @@ window.ACADEMIA_DATOS = {
       "situaciones",
       "tarde",
       "tercer"
-     ]
+     ],
+     "respuesta": "Vas a ver tres situaciones en Teams: un chat con demasiados mensajes, una respuesta bien escrita o en inglés y una reunión a la que llegas tarde."
     },
     {
      "id": "v3-c2",
@@ -650,7 +668,8 @@ window.ACADEMIA_DATOS = {
       "recomendamos",
       "superior",
       "versión"
-     ]
+     ],
+     "respuesta": "Está en la cinta de la izquierda. Si no la ves, abre los tres puntos, busca Copilot y dale Anclar. Para que use tu agenda, chats y llamadas, ábrelo arriba a la derecha."
     },
     {
      "id": "v3-c3",
@@ -697,7 +716,8 @@ window.ACADEMIA_DATOS = {
       "tuve",
       "vincula",
       "últimos"
-     ]
+     ],
+     "respuesta": "Abre Copilot en el chat y pide: revisa mis reuniones de los últimos siete días y haz una tabla con los compromisos. Di siempre el plazo, porque si no puede mirar 30 días. Arriba eliges el modelo."
     },
     {
      "id": "v3-c4",
@@ -724,7 +744,8 @@ window.ACADEMIA_DATOS = {
       "particular",
       "reflejada",
       "reunión"
-     ]
+     ],
+     "respuesta": "Haz clic en la reunión que te interesa. Queda reflejada en tu chat y ahí preguntas qué se dijo en esa reunión."
     },
     {
      "id": "v3-c5",
@@ -751,7 +772,8 @@ window.ACADEMIA_DATOS = {
       "reuniones",
       "revisar",
       "verificar"
-     ]
+     ],
+     "respuesta": "Escribe: agenda mis compromisos en mi Planner. Para verificar, haz clic y te lleva directo a la fuente en Planner."
     },
     {
      "id": "v3-c6",
@@ -786,7 +808,8 @@ window.ACADEMIA_DATOS = {
       "reunión",
       "seleccionar",
       "sábado"
-     ]
+     ],
+     "respuesta": "Pregunta qué espacios tienes libres, por ejemplo el sábado. Elige el horario que te sirva y dale Enviar invitación."
     },
     {
      "id": "v3-c7",
@@ -818,7 +841,8 @@ window.ACADEMIA_DATOS = {
       "sección",
       "siniestro",
       "utilizar"
-     ]
+     ],
+     "respuesta": "Dentro del chat abre Copilot y pregunta, por ejemplo, qué ha ocurrido con un siniestro. Te resume todo el hilo y después le puedes pedir enviar un correo."
     },
     {
      "id": "v3-c8",
@@ -848,7 +872,8 @@ window.ACADEMIA_DATOS = {
       "inglés",
       "resumen",
       "siniestro"
-     ]
+     ],
+     "respuesta": "Usa la arroba para elegir el contacto y pide: envía un correo con el resumen de este siniestro. Para inglés, indícalo en la misma instrucción y dale enviar."
     },
     {
      "id": "v3-c9",
@@ -886,7 +911,8 @@ window.ACADEMIA_DATOS = {
       "tenía",
       "unirme",
       "volver"
-     ]
+     ],
+     "respuesta": "Haz clic en la reunión agendada y pregunta cuáles son los temas clave. Copilot revisa tu historial de correos y archivos y te arma un resumen previo."
     },
     {
      "id": "v3-c10",
@@ -911,7 +937,8 @@ window.ACADEMIA_DATOS = {
       "sabemos",
       "siguiente",
       "verificación"
-     ]
+     ],
+     "respuesta": "Antes de la reunión, haz clic en ella. Si dice que Facilitator está desactivado, dale Activar. Debe ser una reunión de Microsoft Teams."
     },
     {
      "id": "v3-c11",
@@ -942,7 +969,8 @@ window.ACADEMIA_DATOS = {
       "siguiente",
       "solicitar",
       "veremos"
-     ]
+     ],
+     "respuesta": "Siempre di el plazo, abre la fuente y lee antes de enviar cualquier correo. Pide siempre el borrador."
     }
    ]
   },
@@ -985,7 +1013,8 @@ window.ACADEMIA_DATOS = {
       "tomar",
       "utilizar",
       "vivo"
-     ]
+     ],
+     "respuesta": "Vas a aprender a usar Facilitator para tomar notas en vivo y una plantilla propia para el acta de la reunión."
     },
     {
      "id": "v4-c2",
@@ -1017,7 +1046,8 @@ window.ACADEMIA_DATOS = {
       "previamente",
       "reuniones",
       "reunión"
-     ]
+     ],
+     "respuesta": "Agenda la reunión antes y verifica que Facilitator esté activo. En las reuniones instantáneas Copilot no te asiste con Facilitator."
     },
     {
      "id": "v4-c3",
@@ -1063,7 +1093,8 @@ window.ACADEMIA_DATOS = {
       "tarde",
       "utilizar",
       "verificaciones"
-     ]
+     ],
+     "respuesta": "Arriba a la izquierda aparece un símbolo con dos estrellitas que indica que la IA está activada. Si llegaste tarde, escríbele a Copilot en privado y pregunta qué se ha dicho, sin interrumpir."
     },
     {
      "id": "v4-c4",
@@ -1120,7 +1151,8 @@ window.ACADEMIA_DATOS = {
       "transcripción",
       "venido",
       "vivo"
-     ]
+     ],
+     "respuesta": "Pregunta qué se ha dicho en la reunión y Copilot lee la transcripción sin interrumpir. También puedes pedirle que busque en tu Drive y SharePoint documentos sobre un tema, en vivo."
     },
     {
      "id": "v4-c5",
@@ -1174,7 +1206,8 @@ window.ACADEMIA_DATOS = {
       "transcribir",
       "transcripción",
       "venido"
-     ]
+     ],
+     "respuesta": "Facilitator aparece en Notas, donde va anotando lo que se dice. El idioma de la transcripción debe ser el mismo en el que quieres el acta, así que cámbialo a español."
     },
     {
      "id": "v4-c6",
@@ -1220,7 +1253,8 @@ window.ACADEMIA_DATOS = {
       "termina",
       "terminado",
       "utilizar"
-     ]
+     ],
+     "respuesta": "En el chat de la reunión escribe arroba Facilitator y tu solicitud. Lo que hace Facilitator lo ven todos los que tienen acceso al chat. Copilot es personal."
     },
     {
      "id": "v4-c7",
@@ -1255,7 +1289,8 @@ window.ACADEMIA_DATOS = {
       "resúmenes",
       "reunión",
       "tuve"
-     ]
+     ],
+     "respuesta": "Abre la reunión y entra a Resumen. Ahí ves el resumen por IA y el personalizado. En el personalizado das clic en Crear plantilla."
     },
     {
      "id": "v4-c8",
@@ -1294,7 +1329,8 @@ window.ACADEMIA_DATOS = {
       "resumen",
       "reuniones",
       "tabla"
-     ]
+     ],
+     "respuesta": "Escribe tus reglas: tabla de compromisos, tabla de participantes, resumen breve y opciones de mejora. Dale guardar y aplicar, ponle nombre y úsala en cada reunión con un clic."
     },
     {
      "id": "v4-c9",
@@ -1325,7 +1361,8 @@ window.ACADEMIA_DATOS = {
       "tengamos",
       "terminado",
       "transcripción"
-     ]
+     ],
+     "respuesta": "Pregúntale a Copilot qué dijo esa persona y responde con la transcripción. También le puedes pedir que cree un documento o que agende todo en Planner."
     },
     {
      "id": "v4-c10",
@@ -1354,7 +1391,8 @@ window.ACADEMIA_DATOS = {
       "preguntas",
       "reunión",
       "volver"
-     ]
+     ],
+     "respuesta": "Facilitator te notifica cuando termina. Dale apertura a la notificación y ahí está el documento que generó."
     },
     {
      "id": "v4-c11",
@@ -1389,7 +1427,8 @@ window.ACADEMIA_DATOS = {
       "transcurriendo",
       "validación",
       "veremos"
-     ]
+     ],
+     "respuesta": "La firma del acta sigue siendo tuya. Facilitator toma las notas, Copilot te asiste y la plantilla ordena el acta. Revisa siempre."
     }
    ]
   },
@@ -1432,7 +1471,8 @@ window.ACADEMIA_DATOS = {
       "sale",
       "serie",
       "trabajar"
-     ]
+     ],
+     "respuesta": "Vas a aprender a pedir mejor, comprobar de dónde sale cada dato y dejar guardada tu forma de trabajar."
     },
     {
      "id": "v5-c2",
@@ -1470,7 +1510,8 @@ window.ACADEMIA_DATOS = {
       "tema",
       "temas",
       "tuerquita"
-     ]
+     ],
+     "respuesta": "Junto a tu nombre y tu licencia hay una tuerquita. Ahí entras a Configuración y encuentras el tema, que puedes dejar oscuro o igual al sistema."
     },
     {
      "id": "v5-c3",
@@ -1517,7 +1558,8 @@ window.ACADEMIA_DATOS = {
       "respuestas",
       "sepa",
       "utiliza"
-     ]
+     ],
+     "respuesta": "Entra a Personalización y luego a Personalizar Copilot. Ahí escribes quién eres, tu rol y tu contexto, y Copilot responde más cerca de lo que esperas."
     },
     {
      "id": "v5-c4",
@@ -1567,7 +1609,8 @@ window.ACADEMIA_DATOS = {
       "sección",
       "traiga",
       "vaya"
-     ]
+     ],
+     "respuesta": "La memoria está en Recuerdos guardados, para roles y reglas de escritura. Mantén encendida la búsqueda en la web para compensar lo que el modelo no sabe después de su fecha de corte."
     },
     {
      "id": "v5-c5",
@@ -1605,7 +1648,8 @@ window.ACADEMIA_DATOS = {
       "parte",
       "reduce",
       "sección"
-     ]
+     ],
+     "respuesta": "Sí. En Fuentes, además de Office 365, puedes conectar otras como Gmail. Zoom y Google Calendar también, pero esa conexión la haces de forma manual."
     },
     {
      "id": "v5-c6",
@@ -1640,7 +1684,8 @@ window.ACADEMIA_DATOS = {
       "tomar",
       "través",
       "área"
-     ]
+     ],
+     "respuesta": "Usa tres partes. Rol, para decir quién es el modelo. Contexto, para qué área y actividad. Instrucción, para decir qué esperas que entregue."
     },
     {
      "id": "v5-c7",
@@ -1704,7 +1749,8 @@ window.ACADEMIA_DATOS = {
       "seguros",
       "subir",
       "vigilancia"
-     ]
+     ],
+     "respuesta": "Escribe el rol entre corchetes y cierra con: este es tu rol, actualiza tu memoria. Así el rol no se pierde con el historial de la conversación."
     },
     {
      "id": "v5-c8",
@@ -1733,7 +1779,8 @@ window.ACADEMIA_DATOS = {
       "normativa",
       "obligación",
       "vigilancia"
-     ]
+     ],
+     "respuesta": "Explica por qué lo haces, para qué área y en qué actividad. Por ejemplo, que Allianz debe hacer vigilancia normativa para anticipar cambios y cumplir las actualizaciones."
     },
     {
      "id": "v5-c9",
@@ -1786,7 +1833,8 @@ window.ACADEMIA_DATOS = {
       "sector",
       "sobreestimes",
       "supongas"
-     ]
+     ],
+     "respuesta": "Describe el entregable, por ejemplo un Excel con fuente, resumen, impacto y qué debe hacer Allianz. Para que no invente, escribe: no inventes, no supongas, no sobreestimes la información."
     },
     {
      "id": "v5-c10",
@@ -1811,7 +1859,8 @@ window.ACADEMIA_DATOS = {
       "externas",
       "información",
       "trajo"
-     ]
+     ],
+     "respuesta": "El entregable llega con información de fuentes como la Superfinanciera, circulares externas y Fasecolda. Tú, como profesional del área, revisas que sea correcto."
     },
     {
      "id": "v5-c11",
@@ -1842,7 +1891,8 @@ window.ACADEMIA_DATOS = {
       "supervisar",
       "veremos",
       "área"
-     ]
+     ],
+     "respuesta": "Tú eres quien supervisa si lo que dice el modelo es correcto, porque conoces el área. Lo siguiente es actualizar la memoria y crear habilidades."
     }
    ]
   },
@@ -1887,7 +1937,8 @@ window.ACADEMIA_DATOS = {
       "reutilización",
       "reutilizarlos",
       "serie"
-     ]
+     ],
+     "respuesta": "Puedes reutilizar tus prompts de dos formas. Actualizando la memoria del modelo o creando habilidades que luego llamas."
     },
     {
      "id": "v6-c2",
@@ -1922,7 +1973,8 @@ window.ACADEMIA_DATOS = {
       "sencilla",
       "tenga",
       "tipo"
-     ]
+     ],
+     "respuesta": "Actualiza la memoria de Copilot. Primero selecciona un modelo con buenas capacidades y luego dile cómo prefieres que redacte."
     },
     {
      "id": "v6-c3",
@@ -1959,7 +2011,8 @@ window.ACADEMIA_DATOS = {
       "siguiente",
       "simple",
       "utiliza"
-     ]
+     ],
+     "respuesta": "Abre corchetes y escribe: «Actualiza tu memoria. Para todos los correos usa esta estructura». Enumera saludo, contenido breve, espacio para preguntas, despedida y firma."
     },
     {
      "id": "v6-c4",
@@ -2020,7 +2073,8 @@ window.ACADEMIA_DATOS = {
       "tarde",
       "tipo",
       "variar"
-     ]
+     ],
+     "respuesta": "Escribe el comando entre corchetes y la memoria queda guardada. Abre un chat nuevo, elige un modelo y pide el correo al contacto con la hora del encuentro. Copilot lo redacta con tu estructura."
     },
     {
      "id": "v6-c5",
@@ -2056,7 +2110,8 @@ window.ACADEMIA_DATOS = {
       "redacción",
       "reglas",
       "utilizar"
-     ]
+     ],
+     "respuesta": "Actualiza la memoria con tus reglas de escritura. Así evitas conectores excesivos, el punto y coma o el guion, y todo lo que te incomoda de los modelos."
     },
     {
      "id": "v6-c6",
@@ -2085,7 +2140,8 @@ window.ACADEMIA_DATOS = {
       "habilidades",
       "llame",
       "tarea"
-     ]
+     ],
+     "respuesta": "Una habilidad es la explicación a Copilot de cómo haces una tarea. Escribe arroba y mira si aparecen agentes y habilidades, o aptitudes según tu cuenta."
     },
     {
      "id": "v6-c7",
@@ -2126,7 +2182,8 @@ window.ACADEMIA_DATOS = {
       "seleccionar",
       "versión",
       "índice"
-     ]
+     ],
+     "respuesta": "Abre corchetes y escribe «Crea una habilidad de generación de documentos». Luego enumera las instrucciones: formato APA 7, Word y PDF por versión, resumen ejecutivo e índice."
     },
     {
      "id": "v6-c8",
@@ -2153,7 +2210,8 @@ window.ACADEMIA_DATOS = {
       "luego",
       "momento",
       "vincularlas"
-     ]
+     ],
+     "respuesta": "Dile «guardar habilidad». También puedes descargarla para vincularla después a los agentes."
     },
     {
      "id": "v6-c9",
@@ -2188,7 +2246,8 @@ window.ACADEMIA_DATOS = {
       "saber",
       "volver",
       "índice"
-     ]
+     ],
+     "respuesta": "Escribe arroba o barra inclinada y entra a agentes y habilidades. Elige tu habilidad y pide el documento sin repetir las instrucciones."
     },
     {
      "id": "v6-c10",
@@ -2219,7 +2278,8 @@ window.ACADEMIA_DATOS = {
       "solicitado",
       "solicité",
       "índice"
-     ]
+     ],
+     "respuesta": "Entrega el documento en Word con resumen ejecutivo, índice y desarrollo en formato APA. También te da el PDF con lo mismo."
     },
     {
      "id": "v6-c11",
@@ -2247,7 +2307,8 @@ window.ACADEMIA_DATOS = {
       "próximo",
       "quieren",
       "trabajan"
-     ]
+     ],
+     "respuesta": "Estandariza tu forma de trabajar actualizando la memoria de Copilot y creando habilidades. En el próximo video empiezas a crear agentes."
     }
    ]
   },
@@ -2287,7 +2348,8 @@ window.ACADEMIA_DATOS = {
       "permite",
       "sabemos",
       "serie"
-     ]
+     ],
+     "respuesta": "Con muchos documentos el chat se queda corto por sus límites de carga. Para eso están los cuadernos."
     },
     {
      "id": "v7-c2",
@@ -2315,7 +2377,8 @@ window.ACADEMIA_DATOS = {
       "podíamos",
       "versión",
       "volúmenes"
-     ]
+     ],
+     "respuesta": "En la versión gratuita cargas tres documentos y en la M365 paga hasta 20. Con 50, 100, 200 o 300 documentos no uses el chat, usa los cuadernos."
     },
     {
      "id": "v7-c3",
@@ -2338,7 +2401,8 @@ window.ACADEMIA_DATOS = {
       "izquierdo",
       "lateral",
       "panel"
-     ]
+     ],
+     "respuesta": "Mira el panel lateral izquierdo y entra a Cuadernos. Ahí das clic en Nuevo cuaderno."
     },
     {
      "id": "v7-c4",
@@ -2378,7 +2442,8 @@ window.ACADEMIA_DATOS = {
       "relacionada",
       "resumir",
       "técnicamente"
-     ]
+     ],
+     "respuesta": "Un cuaderno conecta las habilidades del modelo para escribir, leer y resumir con una base de documentos que tú armas. Debe reunir información relacionada entre sí."
     },
     {
      "id": "v7-c5",
@@ -2401,7 +2466,8 @@ window.ACADEMIA_DATOS = {
       "póliza",
       "siguiente",
       "vehículos"
-     ]
+     ],
+     "respuesta": "Crea un cuaderno nuevo con el propósito de comparar los clausulados de la póliza de vehículos y dale siguiente."
     },
     {
      "id": "v7-c6",
@@ -2441,7 +2507,8 @@ window.ACADEMIA_DATOS = {
       "vincular",
       "vincularía",
       "vías"
-     ]
+     ],
+     "respuesta": "Puedes conectar archivos, reuniones y correos. También un sitio de SharePoint completo, un enlace concreto o archivos de OneDrive manualmente."
     },
     {
      "id": "v7-c7",
@@ -2478,7 +2545,8 @@ window.ACADEMIA_DATOS = {
       "subimos",
       "subir",
       "vehículos"
-     ]
+     ],
+     "respuesta": "Sube los archivos desde tu computador con Cargar y luego da Crear. La información queda en tu OneDrive, por eso Copilot es seguro para entornos corporativos."
     },
     {
      "id": "v7-c8",
@@ -2515,7 +2583,8 @@ window.ACADEMIA_DATOS = {
       "reflejados",
       "rápidamente",
       "subimos"
-     ]
+     ],
+     "respuesta": "Quedan en Mis archivos de OneDrive, en la carpeta Archivos de Microsoft Copilot Chat. En el cuaderno puedes eliminar fuentes o agregar nuevas referencias."
     },
     {
      "id": "v7-c9",
@@ -2567,7 +2636,8 @@ window.ACADEMIA_DATOS = {
       "tomar",
       "trabajas",
       "vehículos"
-     ]
+     ],
+     "respuesta": "En los tres puntos superiores entra a Instrucciones y descríbele el rol, por ejemplo experto en diseño de productos de seguros de vehículos. Guarda y el cuaderno toma ese rol."
     },
     {
      "id": "v7-c10",
@@ -2617,7 +2687,8 @@ window.ACADEMIA_DATOS = {
       "trazabilidad",
       "utiliza",
       "ventaja"
-     ]
+     ],
+     "respuesta": "Pregunta cuál es la fuente de la respuesta y Copilot te indica de qué documento sale cada dato. Esa trazabilidad reduce el riesgo de alucinación."
     },
     {
      "id": "v7-c11",
@@ -2651,7 +2722,8 @@ window.ACADEMIA_DATOS = {
       "páginas",
       "solicitar",
       "tipo"
-     ]
+     ],
+     "respuesta": "Solicita la infografía dentro del cuaderno y luego la descargas. También puede generar audio tipo podcast, guías de estudio, páginas y presentaciones."
     },
     {
      "id": "v7-c12",
@@ -2687,7 +2759,8 @@ window.ACADEMIA_DATOS = {
       "luego",
       "miren",
       "volver"
-     ]
+     ],
+     "respuesta": "Todo queda en Biblioteca, en el panel izquierdo. Para volver al cuaderno entra a Cuadernos o búscalo desde el chat central."
     },
     {
      "id": "v7-c13",
@@ -2702,7 +2775,8 @@ window.ACADEMIA_DATOS = {
      ],
      "terminos": [
       "próximo"
-     ]
+     ],
+     "respuesta": "En el próximo video seguimos con la serie."
     }
    ]
   },
@@ -2755,7 +2829,8 @@ window.ACADEMIA_DATOS = {
       "tarea",
       "tareas",
       "viendo"
-     ]
+     ],
+     "respuesta": "Usa tareas programadas. Una tarea programada es un prompt que se ejecuta con cierta periodicidad."
     },
     {
      "id": "v8-c2",
@@ -2779,7 +2854,8 @@ window.ACADEMIA_DATOS = {
       "superior",
       "tareas",
       "verificado"
-     ]
+     ],
+     "respuesta": "Entra a la barra lateral izquierda y da clic en el icono de Tareas, arriba a la izquierda."
     },
     {
      "id": "v8-c3",
@@ -2804,7 +2880,8 @@ window.ACADEMIA_DATOS = {
       "revisar",
       "sección",
       "tareas"
-     ]
+     ],
+     "respuesta": "En esa sección ves las tareas que ya se ejecutaron y las que tienes programadas o corriendo."
     },
     {
      "id": "v8-c4",
@@ -2837,7 +2914,8 @@ window.ACADEMIA_DATOS = {
       "nueva",
       "operar",
       "tarea"
-     ]
+     ],
+     "respuesta": "Da clic en Crear tarea y luego en Programado con chat. Escribe las instrucciones, cuándo comienza y a qué hora, cada cuánto opera y si tendrá fecha de finalización o no."
     },
     {
      "id": "v8-c5",
@@ -2882,7 +2960,8 @@ window.ACADEMIA_DATOS = {
       "urgente",
       "óptimo",
       "últimos"
-     ]
+     ],
+     "respuesta": "Pídele que revise tu bandeja de los últimos dos días y priorice por clientes, proveedores, administrativo y operativo. Que cree una tabla por urgente, importante y puede esperar, con semáforo."
     },
     {
      "id": "v8-c6",
@@ -2919,7 +2998,8 @@ window.ACADEMIA_DATOS = {
       "quieren",
       "semana",
       "viernes"
-     ]
+     ],
+     "respuesta": "Elige que comience hoy, de lunes a viernes a las 7 de la mañana. También puedes programarla una vez al día, a la semana o al mes, con fecha de finalización si quieres."
     },
     {
      "id": "v8-c7",
@@ -2946,7 +3026,8 @@ window.ACADEMIA_DATOS = {
       "recibir",
       "resultado",
       "tarea"
-     ]
+     ],
+     "respuesta": "Sí. Cada vez que corra la tarea ves el resultado en el chat de Copilot y también puedes recibir un correo avisando. Luego das Guardar."
     },
     {
      "id": "v8-c8",
@@ -2974,7 +3055,8 @@ window.ACADEMIA_DATOS = {
       "puntos",
       "quedó",
       "saber"
-     ]
+     ],
+     "respuesta": "Da clic en los tres puntos de la tarea y elige Ejecutar ahora. Abre tu correo para ver cómo llega la notificación."
     },
     {
      "id": "v8-c9",
@@ -3006,7 +3088,8 @@ window.ACADEMIA_DATOS = {
       "redireccionar",
       "urgencia",
       "áreas"
-     ]
+     ],
+     "respuesta": "Abre el enlace de la notificación de Microsoft Copilot y te lleva al chat donde corrió la tarea. Ahí ves tus correos priorizados por área y nivel de urgencia."
     },
     {
      "id": "v8-c10",
@@ -3027,7 +3110,8 @@ window.ACADEMIA_DATOS = {
       "próximo",
       "sección",
       "tareas"
-     ]
+     ],
+     "respuesta": "Eso es todo sobre tareas. En el próximo video creas tus primeros agentes."
     }
    ]
   },
@@ -3061,7 +3145,8 @@ window.ACADEMIA_DATOS = {
       "equipo",
       "noveno",
       "serie"
-     ]
+     ],
+     "respuesta": "En este video aprendes a construir un agente en Copilot."
     },
     {
      "id": "v9-c2",
@@ -3090,7 +3175,8 @@ window.ACADEMIA_DATOS = {
       "preferiblemente",
       "sección",
       "versión"
-     ]
+     ],
+     "respuesta": "Abre Copilot en la versión web, abre el desplegable y entra a Agentes. Da clic en Nuevo agente y luego en Omitir para hacer la construcción manual."
     },
     {
      "id": "v9-c3",
@@ -3119,7 +3205,8 @@ window.ACADEMIA_DATOS = {
       "profundo",
       "razonamiento",
       "seleccionar"
-     ]
+     ],
+     "respuesta": "Después de omitir, selecciona el modo del modelo. Pasa de automático a razonamiento profundo y déjalo como predeterminado."
     },
     {
      "id": "v9-c4",
@@ -3177,7 +3264,8 @@ window.ACADEMIA_DATOS = {
       "tipo",
       "vengo",
       "única"
-     ]
+     ],
+     "respuesta": "Prepara antes los ingredientes: nombre, modelo, descripción, instrucciones, habilidades, conocimiento y datos adjuntos. Un agente no funciona autónomo, pero una tarea programada puede lanzarlo."
     },
     {
      "id": "v9-c5",
@@ -3203,7 +3291,8 @@ window.ACADEMIA_DATOS = {
       "hemos",
       "nombre",
       "revisión"
-     ]
+     ],
+     "respuesta": "Escribe un nombre claro y una descripción corta de lo que hace. Por ejemplo, un agente de apoyo al analista que ayuda en la revisión documental."
     },
     {
      "id": "v9-c6",
@@ -3271,7 +3360,8 @@ window.ACADEMIA_DATOS = {
       "toma",
       "trabajando",
       "técnico"
-     ]
+     ],
+     "respuesta": "En las instrucciones define rol, contexto e instrucciones enumeradas (1, 2, 2.1, 2.2) y el formato de respuesta. Permiten hasta 8.000 caracteres."
     },
     {
      "id": "v9-c7",
@@ -3302,7 +3392,8 @@ window.ACADEMIA_DATOS = {
       "instrucción",
       "permitimos",
       "prohíbe"
-     ]
+     ],
+     "respuesta": "Escribe también lo que no debe hacer. Por ejemplo: nunca envíes correos ni actualices expedientes sin instrucción explícita."
     },
     {
      "id": "v9-c8",
@@ -3328,7 +3419,8 @@ window.ACADEMIA_DATOS = {
       "habilidades",
       "previo",
       "tenga"
-     ]
+     ],
+     "respuesta": "Si ya creaste y descargaste una habilidad, cárgala en la sección de habilidades del agente."
     },
     {
      "id": "v9-c9",
@@ -3372,7 +3464,8 @@ window.ACADEMIA_DATOS = {
       "particular",
       "requieren",
       "salvo"
-     ]
+     ],
+     "respuesta": "Por defecto el agente accede a tu OneDrive, Outlook, Teams e internet. Si no lo necesitas, apaga cada una de esas opciones en Conocimiento."
     },
     {
      "id": "v9-c10",
@@ -3403,7 +3496,8 @@ window.ACADEMIA_DATOS = {
       "traigo",
       "vinculado",
       "vinculo"
-     ]
+     ],
+     "respuesta": "Apaga el acceso general y da en el más. Pega el enlace de tu carpeta de OneDrive o selecciónala en Mis archivos, y el agente queda vinculado solo a ella."
     },
     {
      "id": "v9-c11",
@@ -3442,7 +3536,8 @@ window.ACADEMIA_DATOS = {
       "será",
       "sugeridas",
       "tengan"
-     ]
+     ],
+     "respuesta": "Carga como datos adjuntos los formatos que quieres que el agente diligencie. Las indicaciones sugeridas son mensajes de inicio, por ejemplo un mensaje inicial."
     },
     {
      "id": "v9-c12",
@@ -3466,7 +3561,8 @@ window.ACADEMIA_DATOS = {
       "funcionar",
       "inicial",
       "profundo"
-     ]
+     ],
+     "respuesta": "Da clic en Crear e Iniciar chat. Envía el mensaje inicial y el agente comienza a funcionar con razonamiento profundo."
     },
     {
      "id": "v9-c13",
@@ -3494,7 +3590,8 @@ window.ACADEMIA_DATOS = {
       "parte",
       "próximo",
       "utilizar"
-     ]
+     ],
+     "respuesta": "Con agentes puedes automatizar buena parte de lo operativo de la organización. En el próximo video usas Copilot dentro de diferentes aplicaciones."
     }
    ]
   },
@@ -3528,7 +3625,8 @@ window.ACADEMIA_DATOS = {
       "revisaremos",
       "serie",
       "utilizar"
-     ]
+     ],
+     "respuesta": "En este video aprendes a usar Copilot Premium dentro de Word."
     },
     {
      "id": "v10-c2",
@@ -3560,7 +3658,8 @@ window.ACADEMIA_DATOS = {
       "superior",
       "versión",
       "ícono"
-     ]
+     ],
+     "respuesta": "En la versión de escritorio está en un ícono abajo a la derecha. En la versión web está en un ícono arriba a la izquierda. Da clic en Copilot."
     },
     {
      "id": "v10-c3",
@@ -3600,7 +3699,8 @@ window.ACADEMIA_DATOS = {
       "reiteramos",
       "selecciono",
       "sugerencia"
-     ]
+     ],
+     "respuesta": "Elige el modelo manualmente. Con el nuevo botón escoges entre solo hacer preguntas sobre un documento o Permitir la edición. Para redactar desde cero, deja Permitir la edición."
     },
     {
      "id": "v10-c4",
@@ -3633,7 +3733,8 @@ window.ACADEMIA_DATOS = {
       "seleccionar",
       "siguiente",
       "tuvimos"
-     ]
+     ],
+     "respuesta": "Escribe barra inclinada y accede a lo que hay en tu Office 365, como archivos y complementos. Selecciona los archivos de partida, por ejemplo un Excel o una reunión."
     },
     {
      "id": "v10-c5",
@@ -3663,7 +3764,8 @@ window.ACADEMIA_DATOS = {
       "reflejado",
       "reflejar",
       "único"
-     ]
+     ],
+     "respuesta": "Escribe «Generar un único documento con estos cuatro archivos». Con Permitir la edición activa, ves cómo el documento se arma poco a poco en Word."
     },
     {
      "id": "v10-c6",
@@ -3702,7 +3804,8 @@ window.ACADEMIA_DATOS = {
       "sesión",
       "toma",
       "visto"
-     ]
+     ],
+     "respuesta": "Escribe barra inclinada y elige tu habilidad de reglas de escritura, luego Enviar. Acepta los cambios antes de seguir y Copilot reescribe el contenido con esas reglas."
     },
     {
      "id": "v10-c7",
@@ -3757,7 +3860,8 @@ window.ACADEMIA_DATOS = {
       "tarea",
       "termine",
       "transcrito"
-     ]
+     ],
+     "respuesta": "Entre corchetes escribe «Con comentarios, revisa este documento». Copilot inserta comentarios a lo largo del texto y tú decides si los aceptas. Al terminar da Listo."
     },
     {
      "id": "v10-c8",
@@ -3812,7 +3916,8 @@ window.ACADEMIA_DATOS = {
       "trabajo",
       "trata",
       "utilizando"
-     ]
+     ],
+     "respuesta": "Entre corchetes escribe «Con control de cambios» y pide aceptar los comentarios, incluirlos y dar una tabla de cambios. Copilot aplica las correcciones y cierra los comentarios. Da Listo."
     },
     {
      "id": "v10-c9",
@@ -3861,7 +3966,8 @@ window.ACADEMIA_DATOS = {
       "tema",
       "texto",
       "trabajar"
-     ]
+     ],
+     "respuesta": "Abre Copilot, elige un modelo y subraya la sección, por ejemplo una tabla. Copilot muestra el texto entre comillas. Pídele el cambio, como una imagen ejemplificando, y da Listo."
     },
     {
      "id": "v10-c10",
@@ -3889,7 +3995,8 @@ window.ACADEMIA_DATOS = {
       "solicitar",
       "texto",
       "último"
-     ]
+     ],
+     "respuesta": "Selecciona el texto, da clic en Editar con Copilot y pide hacer más extenso. Luego aceptas o no los cambios."
     },
     {
      "id": "v10-c11",
@@ -3909,7 +4016,8 @@ window.ACADEMIA_DATOS = {
       "funcionalidades",
       "herramientas",
       "planteen"
-     ]
+     ],
+     "respuesta": "Las funcionalidades ya están. Usarlas bien depende de los casos de uso que tú plantees."
     }
    ]
   }

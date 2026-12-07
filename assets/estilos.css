@@ -222,3 +222,41 @@ a.tarjeta:hover{border-color:var(--azul2);transform:translateY(-3px)}
 .continuar b{font-size:1.1rem}
 .continuar .texto span{font-size:14px;opacity:.88}
 .continuar:hover{background:#00296b}
+
+/* Respuesta del asistente */
+.hilo .quien{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--azul2);margin-bottom:6px}
+.hilo .quien .punto{width:8px;height:8px;border-radius:50%;background:var(--azul2)}
+.respuesta .dice.directa{font-size:18px;line-height:1.5;color:var(--tinta)}
+.hilo .recomendados{border:0}
+.recomendado.principal{display:block;margin-top:14px;padding:12px;background:#fff;border:1px solid var(--linea2);border-radius:18px}
+.clip-fila{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.clip-mini{position:relative;flex:none;width:136px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--azul)}
+.clip-img{display:block;width:100%;height:100%;object-fit:cover}
+.clip-img.vacio{display:flex;align-items:center;justify-content:center;color:#fff}
+.clip-min{position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;font-weight:600;padding:2px 6px;border-radius:6px}
+.clip-fila .cuerpo{flex:1 1 200px;min-width:0}
+.clip-fila .acciones{display:flex;gap:8px;flex-wrap:wrap}
+.clip-marco{margin-top:12px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.clip-marco[hidden]{display:none}
+.clip-marco iframe{width:100%;height:100%;border:0;display:block}
+.hilo .tambien{margin-top:18px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+.recomendados.otros .recomendado{padding:10px 0}
+.clip-fila .boton{margin-left:0}
+.recomendados.otros .orden{width:auto;min-width:48px;font-size:14px;font-weight:700;color:var(--azul2)}
+.hilo .seguir-capitulo{background:transparent;border-color:var(--linea2)}
+.clip-fila .acciones .boton{white-space:nowrap}
+@media (max-width:560px){
+.clip-mini{width:100%}
+.clip-fila .acciones{width:100%}
+.clip-fila .acciones .boton{flex:1 1 0;margin-left:0;min-height:44px}
+.filtros{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
+.filtros .chip{flex:none}
+.bib-cabeza .avance{width:100%}
+}
+/* Encabezado de la biblioteca */
+.bib-cabeza{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.bib-cabeza h2{font-size:1.5rem;letter-spacing:-.01em;line-height:1.2}
+.bib-cabeza p{margin-top:6px;font-size:15px;color:var(--suave);max-width:520px}
+.bib-cabeza .avance{margin-top:0;width:260px;max-width:100%}
+.bib-cabeza .avance p{margin-top:6px}
