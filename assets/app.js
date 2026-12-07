@@ -354,10 +354,28 @@
     }
     const a = avanceDe(v), c = cubierto(v);
     return h('li', {}, h('a', { class: 'tarjeta', href: '#video=' + v.n },
-      h('div', { class: 'arriba' }, h('span', { class: 'num' }, String(v.n).padStart(2, '0')), h('span', { class: 'etiqueta' + (a.visto ? ' ok' : '') }, a.visto ? 'Visto' : (c > 0.02 ? 'En curso' : 'Disponible'))),
+      h('div', { class: 'arriba' }, h('span', { class: 'num' }, String(v.n).padStart(2, '0')), h('span', { class: 'etiqueta' + (a.visto ? ' ok' : '') }, a.visto ? 'Visto' : (c > 0.02 ? 'En curso' : v.grupo))),
       h('h3', {}, v.titulo), h('p', {}, v.resumen),
       h('div', { class: 'datos' }, h('span', { class: 'play' }, icono('play', 12)), minuto(v.duracion) + ' · ' + v.capitulos.length + ' capítulos'),
       h('div', { class: 'barra', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.round((a.visto ? 1 : c) * 100) + '%' }))));
+  }
+
+  let filtroGrupo = '';
+  function pintarRejilla(grupos) {
+    const caja = $('#rejilla'); if (!caja) return;
+    const lista = grupos.filter(g => !filtroGrupo || g.nombre === filtroGrupo).reduce((t, g) => t.concat(g.videos), []);
+    caja.replaceChildren(...lista.map(tarjeta));
+    document.querySelectorAll('#filtros button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.g || '') === filtroGrupo)));
+  }
+  function continuar() {
+    let mejor = null;
+    LISTOS.forEach(v => { const a = avanceDe(v); if (!a.visto && a.pos > 5 && a.pos < v.duracion - 10 && a.ult && (!mejor || a.ult > mejor.a.ult)) mejor = { v: v, a: a }; });
+    if (!mejor) return null;
+    const c = capituloEn(mejor.v, mejor.a.pos);
+    return h('a', { class: 'continuar', href: '#video=' + mejor.v.n },
+      h('span', { class: 'play' }, icono('play', 16)),
+      h('span', { class: 'texto' }, h('small', {}, 'Continúa donde ibas'), h('b', {}, 'Video ' + mejor.v.n + ' · ' + mejor.v.titulo), h('span', {}, 'Minuto ' + minuto(mejor.a.pos) + ' · ' + c.titulo)),
+      h('span', { class: 'boton claro chico' }, 'Seguir viendo'));
   }
 
   function pintarInicio(r) {
@@ -390,13 +408,18 @@
         h('p', { class: 'entrada' }, 'Cada video está dividido en capítulos con las preguntas que responde. Si no sabes por dónde empezar, pregúntale al asistente.'),
         h('div', { class: 'avance' }, h('div', { class: 'barra', role: 'progressbar', 'aria-label': 'Videos vistos', 'aria-valuemin': '0', 'aria-valuemax': LISTOS.length, 'aria-valuenow': n }, h('i', { style: 'width:' + (n / LISTOS.length * 100) + '%' })),
           h('p', {}, n + ' de ' + LISTOS.length + ' videos vistos. El avance se guarda solo en este navegador.')),
-        grupos.map(g => [h('h3', { class: 'grupo' }, g.nombre), h('ul', { class: 'rejilla' }, g.videos.map(tarjeta))])),
+        continuar(),
+        h('div', { id: 'filtros', class: 'filtros', role: 'group', 'aria-label': 'Filtrar por tema' },
+          [{ nombre: 'Todos', g: '' }].concat(grupos.map(g => ({ nombre: g.nombre, g: g.nombre }))).map(f => h('button', { type: 'button', class: 'chip', 'data-g': f.g, 'aria-pressed': 'false', onclick: () => { filtroGrupo = f.g; pintarRejilla(grupos); } }, f.nombre))),
+        h('ul', { id: 'rejilla', class: 'rejilla' })),
       h('section', { id: 'formacion', class: 'ancho bloque' },
         h('div', { class: 'sobre' }, 'La formación'),
         h('h2', {}, 'Ocho horas para usar Copilot en tu puesto de trabajo, sin saber programar.'),
         h('p', { class: 'entrada' }, 'Va dirigida a equipos de negocio y soporte sin perfil técnico. Los videos acompañan las clases y sirven de consulta después, hayas asistido o no.'),
         h('ul', { class: 'cifras' }, [['8 h', 'en 4 clases de 2 horas'], [String(capitulos), 'capítulos que puedes abrir directamente'], [minutos + ' min', 'de video listos para consultar']].map(c => h('li', {}, h('b', {}, c[0]), h('span', {}, c[1])))),
         h('ol', { class: 'clases' }, CLASES.map((c, i) => h('li', {}, h('div', { class: 'sobre' }, 'Clase ' + (i + 1) + ' · 2 h'), h('h3', {}, c[0]), h('p', {}, c[1]))))));
+    filtroGrupo = '';
+    pintarRejilla(grupos);
     pintarPortada();
     if (r.pregunta && !yaPreguntado(r.pregunta.trim().slice(0, 400))) preguntar(r.pregunta);
     if (r.ancla) $('#' + r.ancla).scrollIntoView(); else window.scrollTo({ top: 0, behavior: 'auto' });
@@ -452,7 +475,7 @@
       if (jugando && est.ultimo != null && t >= est.ultimo && t - est.ultimo < 3) {
         const a = avanceDe(v);
         a.tramos = unir(a.tramos.concat([[Math.floor(est.ultimo), Math.ceil(t)]]));
-        a.pos = Math.floor(t);
+        a.pos = Math.floor(t); a.ult = Date.now();
         const antes = a.visto;
         if (cubierto(v) >= 0.9) a.visto = true;
         if (a.visto && !antes) { pintarVisto(); avisar('Video marcado como visto'); ultimoGuardado = 0; }
@@ -558,7 +581,7 @@
     const nuevos = [];
     for (let i = 0; i < m.played.length; i++) nuevos.push([Math.floor(m.played.start(i)), Math.ceil(m.played.end(i))]);
     a.tramos = unir(a.tramos.concat(nuevos));
-    a.pos = m.ended ? 0 : Math.floor(m.currentTime);
+    a.pos = m.ended ? 0 : Math.floor(m.currentTime); a.ult = Date.now();
     const antes = a.visto;
     if (cubierto(v) >= 0.9) a.visto = true;
     if (a.visto && !antes) { pintarVisto(); avisar('Video marcado como visto'); forzar = true; }
