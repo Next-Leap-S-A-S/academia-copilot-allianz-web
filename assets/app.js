@@ -428,9 +428,9 @@
     LISTOS.forEach(v => { const a = avanceDe(v); if (!a.visto && a.pos > 5 && a.pos < v.duracion - 10 && a.ult && (!mejor || a.ult > mejor.a.ult)) mejor = { v: v, a: a }; });
     if (!mejor) return null;
     const c = capituloEn(mejor.v, mejor.a.pos);
-    const yt = ytDe(mejor.v.n);
+    const ext = externoDe(mejor.v.n);
     return h('a', { class: 'continuar', href: '#video=' + mejor.v.n },
-      yt ? h('span', { class: 'continuar-img', 'aria-hidden': 'true' }, h('img', { src: 'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg', alt: '' }), h('span', { class: 'prog' }, h('i', { style: 'width:' + Math.round(mejor.a.pos / mejor.v.duracion * 100) + '%' }))) : h('span', { class: 'play' }, icono('play', 16)),
+      ext && ext.mini ? h('span', { class: 'continuar-img', 'aria-hidden': 'true' }, h('img', { src: ext.mini, alt: '' }), h('span', { class: 'prog' }, h('i', { style: 'width:' + Math.round(mejor.a.pos / mejor.v.duracion * 100) + '%' }))) : h('span', { class: 'play' }, icono('play', 16)),
       h('span', { class: 'texto' }, h('small', {}, 'Continúa donde ibas'), h('b', {}, 'Video ' + mejor.v.n + ' · ' + mejor.v.titulo), h('span', {}, 'Minuto ' + minuto(mejor.a.pos) + ' · ' + c.titulo)),
       h('span', { class: 'boton claro chico' }, 'Seguir viendo'));
   }
