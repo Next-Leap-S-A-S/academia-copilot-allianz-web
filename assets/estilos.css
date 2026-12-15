@@ -17,15 +17,15 @@ main:focus{outline:0}
 .saltar{position:absolute;left:12px;top:-60px;background:#fff;padding:10px 16px;border-radius:8px;z-index:100}
 .saltar:focus{top:12px}
 .ancho{width:100%;max-width:1244px;margin:0 auto;padding:0 32px}
-.cabecera{background:var(--azul);color:#fff;position:sticky;top:0;z-index:20}
+.cabecera{background:#fff;color:var(--azul);border-bottom:3px solid var(--azul);position:sticky;top:0;z-index:20}
 .cabecera .ancho{display:flex;align-items:center;gap:16px 28px;min-height:72px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
-.marca{display:flex;align-items:baseline;gap:14px;color:#fff;text-decoration:none}
-.marca b{font-size:26px;letter-spacing:-.02em}
-.marca span{font-size:15px;color:#d4e1f7;padding-left:14px;border-left:1px solid #4a6aa5}
+.marca{display:flex;align-items:center;gap:14px;color:var(--azul);text-decoration:none}
+.marca img{display:block;height:32px;width:auto}
+.marca span{font-size:15px;padding-left:14px;border-left:1px solid #b9c7e0}
 .cabecera nav{margin-left:auto;display:flex;gap:6px 24px;align-items:center;font-size:15px}
-.cabecera nav a{color:#fff;text-decoration:none;padding:10px 0}
+.cabecera nav a{color:var(--azul);text-decoration:none;padding:10px 0}
 .cabecera nav a:hover{text-decoration:underline}
-.cabecera nav a.destacado{background:#fff;color:var(--azul);font-weight:600;padding:9px 18px;border-radius:8px}
+.cabecera nav a.destacado{background:var(--azul);color:#fff;font-weight:600;padding:9px 18px;border-radius:8px}
 main{flex:1 0 auto;display:block;width:100%}
 section[id]{scroll-margin-top:84px}
 .pie{margin-top:80px;border-top:1px solid var(--linea);color:var(--suave);font-size:14px;line-height:1.7;padding:28px 0;text-align:center}
@@ -228,7 +228,7 @@ a.tarjeta:hover .ver svg{transform:translateX(3px)}
 @media(max-width:640px){
   .ancho{padding:0 16px}
   .cabecera{position:static}
-  .marca b{font-size:21px}.marca span{font-size:13px}
+  .marca img{height:27px}.marca span{font-size:13px}
   .cabecera nav{margin-left:0;font-size:14px;gap:6px 16px}
   .heroe{padding-top:40px}
   .pregunta{flex-direction:column;align-items:stretch;padding:8px 12px 12px;gap:4px}

@@ -325,19 +325,28 @@
     const d = CAPITULOS.get(r.resultados[0].cap);
     return (d && d.c.respuesta) || '';
   }
-  const ytDe = n => idYouTube(String((CONFIG.videos || {})[n] || ''));
+  /* Video en un reproductor ajeno (YouTube o Vimeo), miniatura incluida. */
+  function externoDe(n) {
+    const url = String((CONFIG.videos || {})[n] || ''), y = idYouTube(url), m = idVimeo(url);
+    const propia = (CONFIG.miniaturas || {})[n] || '';
+    if (y) return { tipo: 'youtube', id: y, mini: 'https://i.ytimg.com/vi/' + y + '/mqdefault.jpg', grande: 'https://i.ytimg.com/vi/' + y + '/maxresdefault.jpg', respaldo: 'https://i.ytimg.com/vi/' + y + '/hqdefault.jpg',
+      clip: (t, fin) => 'https://www.youtube-nocookie.com/embed/' + y + '?start=' + t + (fin ? '&end=' + fin : '') + '&autoplay=1&rel=0&playsinline=1&modestbranding=1&hl=es' };
+    if (m) return { tipo: 'vimeo', id: m.id, clave: m.clave, mini: propia, grande: propia, respaldo: '',
+      clip: t => urlVimeo(m) + '&autoplay=1#t=' + t + 's' };
+    return null;
+  }
   function clip(x, i, principal) {
-    const d = CAPITULOS.get(x.cap), fin = d && d.c.fin, yt = ytDe(x.n);
+    const d = CAPITULOS.get(x.cap), fin = d && d.c.fin, ext = externoDe(x.n);
     const marco = h('div', { class: 'clip-marco' });
-    const mirar = yt && principal && h('button', { class: 'boton claro chico', type: 'button', 'data-foco': i + ':aqui', 'aria-expanded': 'false', onclick: e => {
+    const mirar = ext && principal && h('button', { class: 'boton claro chico', type: 'button', 'data-foco': i + ':aqui', 'aria-expanded': 'false', onclick: e => {
       const b = e.currentTarget, abierto = b.getAttribute('aria-expanded') === 'true';
       b.setAttribute('aria-expanded', String(!abierto)); b.textContent = abierto ? 'Ver aquí' : 'Cerrar';
       marco.replaceChildren(); marco.hidden = abierto;
-      if (!abierto) marco.append(h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + yt + '?start=' + Math.floor(x.t) + (fin ? '&end=' + Math.ceil(fin) : '') + '&autoplay=1&rel=0&playsinline=1&modestbranding=1&hl=es',
+      if (!abierto) marco.append(h('iframe', { src: ext.clip(Math.floor(x.t), fin ? Math.ceil(fin) : 0),
         title: x.titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true, loading: 'lazy' }));
     } }, 'Ver aquí');
     marco.hidden = true;
-    const miniatura = yt ? h('img', { class: 'clip-img', src: 'https://i.ytimg.com/vi/' + yt + '/mqdefault.jpg', alt: '', loading: 'lazy' }) : h('span', { class: 'clip-img vacio' }, icono('play', 18));
+    const miniatura = ext && ext.mini ? h('img', { class: 'clip-img', src: ext.mini, alt: '', loading: 'lazy' }) : h('span', { class: 'clip-img vacio' }, icono('play', 18));
     return h('li', { class: 'recomendado' + (principal ? ' principal' : '') },
       h('div', { class: 'clip-fila' },
         principal ? h('span', { class: 'clip-mini', 'aria-hidden': 'true' }, miniatura, h('span', { class: 'clip-min' }, minuto(x.t))) : h('span', { class: 'orden', 'aria-hidden': 'true' }, minuto(x.t)),
@@ -395,12 +404,12 @@
         h('h3', {}, v.titulo), h('p', {}, v.resumen),
         h('span', { class: 'datos' }, v.capitulos.length + ' capítulos', h('span', { class: 'ver' }, a.visto ? 'Repasar' : c > 0.02 ? 'Seguir' : 'Ver', icono('flecha', 14))))));
   }
-  /* Miniatura del video. Sin YouTube, una portada con el número. */
+  /* Miniatura del video. Sin miniatura, una portada con el número. */
   function portada(v, num, visto, pct) {
-    const yt = ytDe(v.n);
-    const img = yt ? h('img', { src: 'https://i.ytimg.com/vi/' + yt + '/maxresdefault.jpg', alt: '', loading: 'lazy', decoding: 'async',
-      onerror: e => { const i = e.currentTarget; if (!/hqdefault/.test(i.src)) i.src = 'https://i.ytimg.com/vi/' + yt + '/hqdefault.jpg'; } }) : h('span', { class: 'portada-num' }, num);
-    return h('span', { class: 'portada' + (yt ? '' : ' sin-imagen'), 'aria-hidden': 'true' }, img,
+    const ext = externoDe(v.n);
+    const img = ext && ext.grande ? h('img', { src: ext.grande, alt: '', loading: 'lazy', decoding: 'async',
+      onerror: e => { const i = e.currentTarget; if (ext.respaldo && i.src !== ext.respaldo) i.src = ext.respaldo; } }) : h('span', { class: 'portada-num' }, num);
+    return h('span', { class: 'portada' + (ext && ext.grande ? '' : ' sin-imagen'), 'aria-hidden': 'true' }, img,
       h('span', { class: 'dur' }, minuto(v.duracion)),
       visto && h('span', { class: 'hecho' }, icono('check', 14)),
       h('span', { class: 'jugar' }, icono('play', 18)),
@@ -490,7 +499,22 @@
 
   /* YouTube (no listado). Acepta youtu.be/ID, watch?v=ID, embed/ID y shorts/ID. */
   const idYouTube = url => { const m = String(url).match(/^https?:\/\/(?:www\.|m\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/))([\w-]{11})(?![\w-])/); return m ? m[1] : ''; };
-  let yt = null, ytCarga = null;
+  /* Vimeo. Acepta vimeo.com/ID, vimeo.com/ID/CLAVE (no listado) y player.vimeo.com/video/ID?h=CLAVE. */
+  const idVimeo = url => { const m = String(url).match(/^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?(?=$|[/?#])/i);
+    if (!m) return null; const q = String(url).match(/[?&]h=([0-9a-f]+)/i); return { id: Number(m[1]), clave: m[2] || (q ? q[1] : '') }; };
+  const urlVimeo = m => 'https://player.vimeo.com/video/' + m.id + '?dnt=1&playsinline=1' + (m.clave ? '&h=' + m.clave : '');
+  let vmCarga = null;
+  const cargarVimeo = () => {
+    if (window.Vimeo && window.Vimeo.Player) return Promise.resolve();
+    if (vmCarga) return vmCarga;
+    vmCarga = new Promise((ok, mal) => {
+      const sc = document.createElement('script'); sc.src = 'https://player.vimeo.com/api/player.js';
+      sc.onload = ok; sc.onerror = () => { vmCarga = null; sc.remove(); mal(new Error('vimeo')); };
+      document.head.appendChild(sc);
+    });
+    return vmCarga;
+  };
+  let yt = null, ytCarga = null; /* yt: reproductor externo activo, de YouTube o de Vimeo */
   const cargarYouTube = () => {
     if (window.YT && window.YT.Player) return Promise.resolve();
     if (ytCarga) return ytCarga;
@@ -505,7 +529,8 @@
   };
   function detenerYouTube() { if (yt) { clearInterval(yt.reloj); try { yt.p.destroy(); } catch (e) {} yt = null; } }
 
-  function crearYouTube(marco, id) {
+  /* Parte común a los dos reproductores externos: avance, capítulo actual y mensaje de error. */
+  function crearExterno(marco) {
     const v = actual.v;
     const sitio = h('div', { class: 'yt-marco' }, h('div', {}));
     marco.append(sitio);
@@ -530,6 +555,11 @@
       }
       est.ultimo = jugando ? t : null;
     };
+    return { est: est, sitio: sitio, falla: falla };
+  }
+
+  function crearYouTube(marco, id) {
+    const { est, sitio, falla } = crearExterno(marco);
     cargarYouTube().then(() => {
       if (yt !== est) return;
       const p = actual.pendiente, ini = p ? Math.floor(p.t) : 0;
@@ -546,6 +576,40 @@
           onError: falla
         }
       });
+    }).catch(falla);
+  }
+
+  function crearVimeo(marco, ref) {
+    const { est, sitio, falla } = crearExterno(marco);
+    cargarVimeo().then(() => {
+      if (yt !== est) return;
+      const marcoV = h('iframe', { src: urlVimeo(ref), title: actual.v.titulo, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen', allowfullscreen: true });
+      sitio.replaceChildren(marcoV);
+      const p = new window.Vimeo.Player(marcoV);
+      let t = 0, jugando = false;
+      const nada = () => {};
+      p.on('timeupdate', d => { t = d.seconds; });
+      p.on('play', () => { jugando = true; });
+      ['pause', 'ended', 'bufferstart'].forEach(e => p.on(e, () => { jugando = false; }));
+      p.on('bufferend', () => p.getPaused().then(x => { jugando = !x; }, nada));
+      /* La misma forma que el reproductor de YouTube, para compartir el registro del avance. */
+      est.p = {
+        getCurrentTime: () => t,
+        getPlayerState: () => (jugando ? 1 : 2),
+        seekTo: x => { t = x; p.setCurrentTime(x).catch(nada); },
+        playVideo: () => { p.play().catch(nada); },
+        pauseVideo: () => { p.pause().catch(nada); },
+        setPlaybackRate: r => { p.setPlaybackRate(r).catch(nada); },
+        destroy: () => { p.destroy().catch(nada); }
+      };
+      p.ready().then(() => {
+        if (yt !== est) return;
+        est.listo = true;
+        est.rate(Number($('#velocidad').value));
+        est.reloj = setInterval(est.paso, 500);
+        const q = actual.pendiente;
+        if (q) { actual.pendiente = null; est.ir(q.t, q.reproducir); }
+      }, falla);
     }).catch(falla);
   }
 
@@ -573,6 +637,7 @@
     } else {
       if (f.corte && f.corte !== v.corte) extra.append(h('p', { class: 'nota' }, 'Los capítulos son del corte ' + v.corte + ' y el archivo es ' + f.corte + '. Corre generar.py para actualizarlos.'));
       if (f.remota && idYouTube(f.url)) crearYouTube(marco, idYouTube(f.url));
+      else if (f.remota && idVimeo(f.url)) crearVimeo(marco, idVimeo(f.url));
       else crearVideo(marco, f, !!(f.remota && /^https?:/.test(location.protocol) && new URL(f.url, location.href).origin !== location.origin), true);
     }
     if (ENLOCAL) {
